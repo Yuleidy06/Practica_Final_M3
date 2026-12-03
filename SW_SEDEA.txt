@@ -1,0 +1,394 @@
+SW-SEDEA
+
+
+
+                             GNU GRUB  version 2.00
+
+ +--------------------------------------------------------------------------+
+ |IOSv                                                                      |
+ |                                                                          |
+ |                                                                          |
+ |                                                                          |
+ |                                                                          |
+ |                                                                          |
+ |                                                                          |
+ |                                                                          |
+ |                                                                          |
+ |                                                                          |
+ |                                                                          |
+ +--------------------------------------------------------------------------+
+
+      Use the ^ and v keys to select which entry is highlighted.
+      Press enter to boot the selected OS, `e' to edit the commands
+      before booting or `c' for a command-line. ESC to return
+      previous menu.
+   The highlighted entry will be executed automatically in 0s.
+  Booting `IOSv'
+
+Booted IOSv. Boot args: [/vios_l2-adventerprisek9-m]
+
+Smart Init is enabled
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, vios_l2 Software (vios_l2-ADVENTERPRISEK9-M), Experimental Version 15.2(20200924:215240) [sweickge-sep24-2020-l2iol-release 135]
+Copyright (c) 1986-2020 by Cisco Systems, Inc.
+Compiled Tue 29-Sep-20 11:53 by sweickge
+
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco IOSv () processor (revision 1.0) with 673025K/111616K bytes of memory.
+Processor board ID 9TJHTQFG881
+8 Gigabit Ethernet interfaces
+DRAM configuration is 72 bits wide with parity disabled.
+256K bytes of non-volatile configuration memory.
+4194288K bytes of ATA System CompactFlash 0 (Read/Write)
+0K bytes of ATA CompactFlash 1 (Read/Write)
+0K bytes of ATA CompactFlash 2 (Read/Write)
+0K bytes of ATA CompactFlash 3 (Read/Write)
+
+
+
+Press RETURN to get started!
+
+
+*Mar  1 00:00:01.151: %ATA-6-DEV_FOUND: device 0x1F0
+*Mar  1 00:00:01.235: %NVRAM-5-CONFIG_NVRAM_NOT_FOUND: NVRAM configuration 'flash:/nvram' could not be found on disk.
+*Dec  3 02:28:41.931: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Dec  3 02:28:44.829: %LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to reset
+*Dec  3 02:28:44.829: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to reset
+*Dec  3 02:28:44.829: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to reset
+*Dec  3 02:28:44.830: %LINK-5-CHANGED: Interface GigabitEthernet0/3, changed state to reset
+*Dec  3 02:28:44.830: %LINK-5-CHANGED: Interface GigabitEthernet1/0, changed state to reset
+*Dec  3 02:28:44.831: %LINK-5-CHANGED: Interface GigabitEthernet1/1, changed state to reset
+*Dec  3 02:28:44.831: %LINK-5-CHANGED: Interface GigabitEthernet1/2, changed state to reset
+*Dec  3 02:28:46.033: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up
+*Dec  3 02:28:46.039: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+*Dec  3 02:28:46.040: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to up
+*Dec  3 02:28:46.041: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/3, changed state to up
+*Dec  3 02:28:46.043: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0, changed state to up
+*Dec  3 02:28:46.045: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/1, changed state to up
+*Dec  3 02:28:46.047: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/2, changed state to up
+*Dec  3 02:28:46.049: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/3, changed state to up
+*Dec  3 02:28:47.220: %LINK-3-UPDOWN: Interface GigabitEthernet1/3, changed state to down
+*Dec  3 02:28:47.221: %LINK-3-UPDOWN: Interface GigabitEthernet1/2,
+IOSv - Cisco Systems Confident changed state to down
+*Dec  3 02:28:47.221: %LINK-3-UPDOWN: Interface GigabitEthernet1/1, changed state to down
+*Dec  3 02:28:47.222: %LINK-3-UPDOWN: Interface GigabitEthernet1/0, changed state to down
+*Dec  3 02:28:47.222: %LINK-3-UPDOWN: Interface GigabitEthernet0/3, changed state to down
+*Dec  3 02:28:47.223: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+*Dec  3 02:28:47.225: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+*Dec  3 02:28:47.226: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to up
+*Dec  3 02:28:48.158: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, vios_l2 Software (vios_l2-ADVENTERPRISEK9-M), Experimental Version 15.2(20200924:215240) [sweickge-sep24-2020-l2iol-release 135]
+Copyright (c) 1986-2020 by Cisco Systems, Inc.
+Compiled Tue 29-Sep-20 11:53 by sweickge
+*Dec  3 02:28:48.626: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/3, changed state to down
+*Dec  3 02:28:48.626: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/2, changed state to down
+*Dec  3 02:28:48.627: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/1, changed state to down
+*Dec  3 02:28:48.627: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0, changed state to down
+*Dec  3 02:28:48.628: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/3, changed state to downial -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+
+Switch>
+Switch>
+Switch>
+Switch>
+Switch>
+Switch>
+Switch>EN
+Switch#enable
+Switch#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname SW-SEDEA
+SW-SEDEA(config)#!
+SW-SEDEA(config)#vlan 10
+SW-SEDEA(config-vlan)# name VLAN10
+SW-SEDEA(config-vlan)#exit
+SW-SEDEA(config)#vlan 20
+SW-SEDEA(config-vlan)# name VLAN20
+SW-SEDEA(config-vlan)#exit
+SW-SEDEA(config)#!
+SW-SEDEA(config)#interface GigabitEthernet0/1
+SW-SEDEA(config-if)# switchport mode access
+SW-SEDEA(config-if)# switchport access vlan 10
+SW-SEDEA(config-if)# no shutdown
+SW-SEDEA(config-if)#exit
+SW-SEDEA(config)#interface GigabitEthernet0/2
+SW-SEDEA(config-if)# switchport mode access
+SW-SEDEA(config-if)# switchport access vlan 20
+SW-SEDEA(config-if)# no shutdown
+SW-SEDEA(config-if)#exit
+SW-SEDEA(config)#!
+SW-SEDEA(config)#interface GigabitEthernet0/0
+SW-SEDEA(config-if)# switchport trunk encapsulation dot1q
+SW-SEDEA(config-if)# switchport mode trunk
+SW-SEDEA(config-if)# no shutdown
+SW-SEDEA(config-if)#exit
+SW-SEDEA(config)#end
+SW-SEDEA#
+*Dec  3 02:29:54.627: %SYS-5-CONFIG_I: Configured from console by console
+SW-SEDEA#WR
+Building configuration...
+Compressed configuration from 2978 bytes to 1693 bytes[OK]
+*Dec  3 02:30:08.464: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+SW-SEDEA#
+*Dec  3 02:30:09.953: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.
+SW-SEDEA#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/3, Gi1/0, Gi1/1, Gi1/2
+                                                Gi1/3
+10   VLAN10                           active    Gi0/1
+20   VLAN20                           active    Gi0/2
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+SW-SEDEA#show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/0       on               802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gi0/0       1-4094
+
+Port        Vlans allowed and active in management domain
+Gi0/0       1,10,20
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/0       1,10,20
+SW-SEDEA#
+*Dec  3 02:30:53.056: %PLATFORM-5-SIGNATURE_VERIFIED: Image 'flash0:/vios_l2-adventerprisek9-m' passed code signing verification
+*Dec  3 02:33:53.698: %PNP-6-PNP_DISCOVERY_STOPPED: PnP Discovery stopped (Config Wizard)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SW-SEDEA con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+
+SW-SEDEA>EN
+SW-SEDEA#enable
+SW-SEDEA#terminal length 0
+SW-SEDEA#show running-config
+Building configuration...
+
+Current configuration : 2978 bytes
+!
+! Last configuration change at 02:33:52 UTC Thu Dec 3 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname SW-SEDEA
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet0/1
+ switchport access vlan 10
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet0/2
+ switchport access vlan 20
+ switchport mode access
+ negotiation auto
+!
+interface GigabitEthernet0/3
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ negotiation auto
+!
+interface GigabitEthernet1/2
+ negotiation auto
+!
+interface GigabitEthernet1/3
+ negotiation auto
+!
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+!
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+!
+!
+!
+!
+!
+control-plane
+!
+banner exec ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner incoming ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner login ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+!
+line con 0
+line aux 0
+line vty 0 4
+!
+!
+end
+
+SW-SEDEA#

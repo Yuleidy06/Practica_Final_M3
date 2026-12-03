@@ -1,0 +1,391 @@
+SEDE B
+
+Connected to Dynamips VM "SEDE-B" (ID 3, type c7200) - Console port
+Press ENTER to get the prompt.
+iance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco 7206VXR (NPE400) processor (revision A) with 491520K/32768K bytes of memory.
+Processor board ID 4279256517
+R7000 CPU at 150MHz, Implementation 39, Rev 2.1, 256KB L2, 512KB L3 Cache
+6 slot VXR midplane, Version 2.1
+
+Last reset from power-on
+
+PCI bus mb0_mb1 (Slots 0, 1, 3 and 5) has a capacity of 600 bandwidth points.
+Current configuration on bus mb0_mb1 has a total of 600 bandwidth points.
+This configuration is within the PCI bus capacity and is supported.
+
+PCI bus mb2 (Slots 2, 4, 6) has a capacity of 600 bandwidth points.
+Current configuration on bus mb2 has a total of 400 bandwidth points
+This configuration is within the PCI bus capacity and is supported.
+
+Please refer to the following document "Cisco 7200 Series Port Adaptor
+Hardware Configuration Guidelines" on Cisco.com <http://www.cisco.com>
+for c7200 bandwidth points oversubscription and usage guidelines.
+
+
+5 FastEthernet interfaces
+509K bytes of NVRAM.
+
+8192K bytes of Flash internal SIMM (Sector size 256K).
+no cdp log mismatch duplex
+       ^
+% Invalid input detected at '^' marker.
+
+SETUP: new interface FastEthernet0/0 placed in "shutdown" state
+SETUP: new interface FastEthernet1/0 placed in "shutdown" state
+SETUP: new interface FastEthernet1/1 placed in "shutdown" state
+SETUP: new interface FastEthernet2/0 placed in "shutdown" state
+SETUP: new interface FastEthernet2/1 placed in "shutdown" state
+% Crashinfo may not be recovered at bootflash:crashinfo
+% This file system device reports an error
+
+
+Press RETURN to get started!
+
+
+*Dec  3 02:26:35.071: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+*Dec  3 02:26:35.355: %DEC21140-1-INITFAIL: Unsupported PHY brand timed out, csr5=0x0
+*Dec  3 02:26:41.071: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+*Dec  3 02:26:41.087: %LINK-3-UPDOWN: Interface FastEthernet1/0, changed state to up
+*Dec  3 02:26:41.099: %LINK-3-UPDOWN: Interface FastEthernet1/1, changed state to up
+*Dec  3 02:26:41.111: %LINK-3-UPDOWN: Interface FastEthernet2/0, changed state to up
+*Dec  3 02:26:41.119: %LINK-3-UPDOWN: Interface FastEthernet2/1, changed state to up
+*Dec  3 02:26:41.431: %SYS-5-CONFIG_I: Configured from memory by console
+*Dec  3 02:26:41.799: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, 7200 Software (C7200-ADVENTERPRISEK9-M), Version 15.2(4)S6, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2014 by Cisco Systems, Inc.
+Compiled Fri 08-Aug-14 04:05 by prod_rel_team
+*Dec  3 02:26:42.071: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to down
+*Dec  3 02:26:42.095: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to down
+*Dec  3 02:26:42.107: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/1, changed state to down
+*Dec  3 02:26:42.111: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/0, changed state to down
+*Dec  3 02:26:42.119: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/1, changed state to down
+*Dec  3 02:26:43.435: %LINK-5-CHANGED: Interface FastEthernet0/0, changed state to administratively down
+*Dec  3 02:26:43.447: %LINK-5-CHANGED: Interface FastEthernet1/0, changed state to administratively down
+*Dec  3 02:26:43.459: %LINK-5-CHANGED: Interface FastEthernet1/1, changed state to administratively down
+*Dec  3 02:26:43.467: %LINK-5-CHANGED: Interface FastEthernet2/0, changed state to administratively down
+*Dec  3 02:26:43.471: %LINK-5-CHANGED: Interface FastEthernet2/1, changed state to administratively down
+SEDE-B#enable
+SEDE-B#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-B(config)#hostname SEDE-B
+SEDE-B(config)#banner motd #SEDE-B - Yuleidy Barrientos 2022-0949#
+SEDE-B(config)#interface FastEthernet0/0
+SEDE-B(config-if)# ip address 200.2.49.2 255.255.255.252
+SEDE-B(config-if)# no shutdown
+SEDE-B(config-if)#exit
+SEDE-B(config)#interface FastEthernet1/0
+SEDE-B(config-if)# ip address 10.30.49.1 255.255.255.0
+SEDE-B(config-if)# no shutdown
+SEDE-B(config-if)#exit
+SEDE-B(config)#ip dhcp excluded-address 10.30.49.1 10.30.49.10
+SEDE-B(config)#ip dhcp pool LAN-B
+SEDE-B(dhcp-config)# network 10.30.49.0 255.255.255.0
+SEDE-B(dhcp-config)# default-router 10.30.49.1
+SEDE-B(dhcp-config)# dns-server 8.8.8.8
+SEDE-B(dhcp-config)#exit
+SEDE-B(config)#ip route 0.0.0.0 0.0.0.0 200.2.49.1
+SEDE-B(config)#!
+SEDE-B(config)#interface FastEthernet1/0
+SEDE-B(config-if)# ip nat inside
+SEDE-B(config-if)#exit
+SEDE-B(config)#interface FastEthernet0/0
+SEDE-B(config-if)# ip nat outside
+SEDE-B(config-if)#exit
+SEDE-B(config)#ip access-list extended NAT-SEDEB
+SEDE-B(config-ext-nacl)# deny ip 10.30.49.0 0.0.0.255 10.10.49.0 0.0.0.255
+SEDE-B(config-ext-nacl)# deny ip 10.30.49.0 0.0.0.255 10.20.49.0 0.0.0.255
+SEDE-B(config-ext-nacl)# permit ip 10.30.49.0 0.0.0.255 any
+SEDE-B(config-ext-nacl)#exit
+SEDE-B(config)#$de source list NAT-SEDEB interface FastEthernet0/0 overload
+SEDE-B(config)#end
+SEDE-B#
+*Dec  3 02:34:14.983: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-B#
+*Dec  3 02:34:15.527: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+*Dec  3 02:34:15.607: %LINK-3-UPDOWN: Interface FastEthernet1/0, changed state to up
+SEDE-B#WR
+Warning: Attempting to overwrite an NVRAM configuration previously written
+by a different version of the system image.
+Overwrite the previous NVRAM configuration?[confirm]
+*Dec  3 02:34:16.527: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+*Dec  3 02:34:16.607: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to up
+[confirm]
+Building configuration...
+[OK]
+SEDE-B#
+SEDE-B#
+SEDE-B#
+SEDE-B#
+SEDE-B#
+SEDE-B#SEDE-B#
+         ^
+% Invalid input detected at '^' marker.
+
+SEDE-B#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-B(config)#interface Tunnel0
+SEDE-B(config-if)# ip address 172.16.49.2 255.255.255.252
+SEDE-B(config-if)# tunnel source FastEthernet0/0
+SEDE-B(config-if)# tunnel destination 200.1.49.1
+SEDE-B(config-if)# tunnel mode gre ip
+SEDE-B(config-if)# ip mtu 1400
+SEDE-B(config-if)# ip tcp adjust-mss 1360
+SEDE-B(config-if)#exit
+SEDE-B(config)#ip route 10.10.49.0 255.255.255.0 172.16.49.1
+SEDE-B(config)#ip route 10.20.49.0 255.255.255.0 172.16.49.1
+SEDE-B(config)#end
+SEDE-B#
+*Dec  3 02:39:43.323: %LINEPROTO-5-UPDOWN: Line protocol on Interface Tunnel0, changed state to up
+SEDE-B#
+*Dec  3 02:39:43.807: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-B#WR
+Building configuration...
+[OK]
+SEDE-B#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-B(config)#crypto isakmp policy 10
+SEDE-B(config-isakmp)# encryption aes 256
+SEDE-B(config-isakmp)# hash sha
+SEDE-B(config-isakmp)# authentication pre-share
+SEDE-B(config-isakmp)# group 5
+SEDE-B(config-isakmp)# lifetime 86400
+SEDE-B(config-isakmp)#exit
+SEDE-B(config)#crypto isakmp key VPN-Yuleidy2022 address 200.1.49.1
+SEDE-B(config)#!
+SEDE-B(config)#crypto ipsec transform-set TS esp-aes 256 esp-sha-hmac
+SEDE-B(cfg-crypto-trans)# mode transport
+SEDE-B(cfg-crypto-trans)#exit
+SEDE-B(config)#crypto ipsec profile IPSEC-PROFILE
+SEDE-B(ipsec-profile)# set transform-set TS
+SEDE-B(ipsec-profile)#exit
+SEDE-B(config)#!
+SEDE-B(config)#interface Tunnel0
+SEDE-B(config-if)# tunnel protection ipsec profile IPSEC-PROFILE
+SEDE-B(config-if)#exit
+SEDE-B(config)#end
+SEDE-B#
+*Dec  3 02:44:28.751: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is ON
+SEDE-B#
+*Dec  3 02:44:29.399: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-B#WR
+Building configuration...
+[OK]
+SEDE-B#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-B(config)#router ospf 1
+SEDE-B(config-router)# router-id 2.2.2.2
+SEDE-B(config-router)# passive-interface default
+SEDE-B(config-router)# no passive-interface Tunnel0
+SEDE-B(config-router)# network 172.16.49.0 0.0.0.3 area 0
+SEDE-B(config-router)# network 10.30.49.0 0.0.0.255 area 0
+SEDE-B(config-router)#exit
+SEDE-B(config)#interface Tunnel0
+SEDE-B(config-if)# ip ospf authentication message-digest
+SEDE-B(config-if)# ip ospf message-digest-key 1 md5 OspfKey2022
+SEDE-B(config-if)#exit
+SEDE-B(config)#no ip route 10.10.49.0 255.255.255.0 172.16.49.1
+SEDE-B(config)#no ip route 10.20.49.0 255.255.255.0 172.16.49.1
+SEDE-B(config)#end
+SEDE-B#
+*Dec  3 02:48:24.163: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-B#wr
+Building configuration...
+[OK]
+SEDE-B#
+*Dec  3 02:48:26.843: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on Tunnel0 from LOADING to FULL, Loading Done
+SEDE-B#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-B(config)#router ospf 1
+SEDE-B(config-router)# router-id 2.2.2.2
+SEDE-B(config-router)# passive-interface default
+SEDE-B(config-router)# no passive-interface Tunnel0
+SEDE-B(config-router)# network 172.16.49.0 0.0.0.3 area 0
+SEDE-B(config-router)# network 10.30.49.0 0.0.0.255 area 0
+SEDE-B(config-router)#exit
+SEDE-B(config)#interface Tunnel0
+SEDE-B(config-if)# ip ospf authentication message-digest
+SEDE-B(config-if)# ip ospf message-digest-key 1 md5 OspfKey2022
+% OSPF: Key 1 already exists
+SEDE-B(config-if)#exit
+SEDE-B(config)#no ip route 10.10.49.0 255.255.255.0 172.16.49.1
+%No matching route to delete
+SEDE-B(config)#no ip route 10.20.49.0 255.255.255.0 172.16.49.1
+%No matching route to delete
+SEDE-B(config)#end
+SEDE-B#
+*Dec  3 02:48:34.319: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on Tunnel0 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Dec  3 02:48:34.731: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on Tunnel0 from LOADING to FULL, Loading Done
+*Dec  3 02:48:35.103: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-B#wr
+Building configuration...
+[OK]
+SEDE-B#
+*Dec  3 02:51:46.663: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on Tunnel0 from LOADING to FULL, Loading Done
+SEDE-B#enable
+SEDE-B#terminal length 0
+SEDE-B#show running-config
+Building configuration...
+
+Current configuration : 2355 bytes
+!
+! Last configuration change at 02:48:35 UTC Thu Dec 3 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname SEDE-B
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+no ip icmp rate-limit unreachable
+!
+!
+!
+ip dhcp excluded-address 10.30.49.1 10.30.49.10
+!
+ip dhcp pool LAN-B
+ network 10.30.49.0 255.255.255.0
+ default-router 10.30.49.1
+ dns-server 8.8.8.8
+!
+!
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+crypto isakmp policy 10
+ encr aes 256
+ authentication pre-share
+ group 5
+crypto isakmp key VPN-Yuleidy2022 address 200.1.49.1
+!
+!
+crypto ipsec transform-set TS esp-aes 256 esp-sha-hmac
+ mode transport
+!
+crypto ipsec profile IPSEC-PROFILE
+ set transform-set TS
+!
+!
+!
+!
+!
+!
+!
+interface Tunnel0
+ ip address 172.16.49.2 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey2022
+ tunnel source FastEthernet0/0
+ tunnel destination 200.1.49.1
+ tunnel protection ipsec profile IPSEC-PROFILE
+!
+interface FastEthernet0/0
+ ip address 200.2.49.2 255.255.255.252
+ ip nat outside
+ duplex full
+!
+interface FastEthernet1/0
+ ip address 10.30.49.1 255.255.255.0
+ ip nat inside
+ speed auto
+ duplex auto
+!
+interface FastEthernet1/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+!
+interface FastEthernet2/0
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+!
+interface FastEthernet2/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+!
+router ospf 1
+ router-id 2.2.2.2
+ passive-interface default
+ no passive-interface Tunnel0
+ network 10.30.49.0 0.0.0.255 area 0
+ network 172.16.49.0 0.0.0.3 area 0
+!
+ip nat inside source list NAT-SEDEB interface FastEthernet0/0 overload
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 0.0.0.0 0.0.0.0 200.2.49.1
+!
+ip access-list extended NAT-SEDEB
+ deny   ip 10.30.49.0 0.0.0.255 10.10.49.0 0.0.0.255
+ deny   ip 10.30.49.0 0.0.0.255 10.20.49.0 0.0.0.255
+ permit ip 10.30.49.0 0.0.0.255 any
+!
+!
+!
+!
+control-plane
+!
+banner motd ^CSEDE-B - Yuleidy Barrientos 2022-0949^C
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+end
+
+SEDE-B#

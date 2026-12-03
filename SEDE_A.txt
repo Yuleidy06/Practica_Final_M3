@@ -1,0 +1,617 @@
+SEDE A
+
+Connected to Dynamips VM "SEDE-A" (ID 2, type c7200) - Console port
+Press ENTER to get the prompt.
+iance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Cisco 7206VXR (NPE400) processor (revision A) with 491520K/32768K bytes of memory.
+Processor board ID 4279256517
+R7000 CPU at 150MHz, Implementation 39, Rev 2.1, 256KB L2, 512KB L3 Cache
+6 slot VXR midplane, Version 2.1
+
+Last reset from power-on
+
+PCI bus mb0_mb1 (Slots 0, 1, 3 and 5) has a capacity of 600 bandwidth points.
+Current configuration on bus mb0_mb1 has a total of 600 bandwidth points.
+This configuration is within the PCI bus capacity and is supported.
+
+PCI bus mb2 (Slots 2, 4, 6) has a capacity of 600 bandwidth points.
+Current configuration on bus mb2 has a total of 400 bandwidth points
+This configuration is within the PCI bus capacity and is supported.
+
+Please refer to the following document "Cisco 7200 Series Port Adaptor
+Hardware Configuration Guidelines" on Cisco.com <http://www.cisco.com>
+for c7200 bandwidth points oversubscription and usage guidelines.
+
+
+5 FastEthernet interfaces
+509K bytes of NVRAM.
+
+8192K bytes of Flash internal SIMM (Sector size 256K).
+no cdp log mismatch duplex
+       ^
+% Invalid input detected at '^' marker.
+
+SETUP: new interface FastEthernet0/0 placed in "shutdown" state
+SETUP: new interface FastEthernet1/0 placed in "shutdown" state
+SETUP: new interface FastEthernet1/1 placed in "shutdown" state
+SETUP: new interface FastEthernet2/0 placed in "shutdown" state
+SETUP: new interface FastEthernet2/1 placed in "shutdown" state
+% Crashinfo may not be recovered at bootflash:crashinfo
+% This file system device reports an error
+
+
+Press RETURN to get started!
+
+
+*Dec  3 02:26:35.051: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+*Dec  3 02:26:35.307: %DEC21140-1-INITFAIL: Unsupported PHY brand timed out, csr5=0x0
+*Dec  3 02:26:40.963: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+*Dec  3 02:26:40.979: %LINK-3-UPDOWN: Interface FastEthernet1/0, changed state to up
+*Dec  3 02:26:40.991: %LINK-3-UPDOWN: Interface FastEthernet1/1, changed state to up
+*Dec  3 02:26:41.003: %LINK-3-UPDOWN: Interface FastEthernet2/0, changed state to up
+*Dec  3 02:26:41.011: %LINK-3-UPDOWN: Interface FastEthernet2/1, changed state to up
+*Dec  3 02:26:41.311: %SYS-5-CONFIG_I: Configured from memory by console
+*Dec  3 02:26:41.663: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, 7200 Software (C7200-ADVENTERPRISEK9-M), Version 15.2(4)S6, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2014 by Cisco Systems, Inc.
+Compiled Fri 08-Aug-14 04:05 by prod_rel_team
+*Dec  3 02:26:41.963: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to down
+*Dec  3 02:26:41.979: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to down
+*Dec  3 02:26:41.995: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/1, changed state to down
+*Dec  3 02:26:41.999: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/0, changed state to down
+*Dec  3 02:26:42.011: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/1, changed state to down
+*Dec  3 02:26:43.319: %LINK-5-CHANGED: Interface FastEthernet0/0, changed state to administratively down
+*Dec  3 02:26:43.327: %LINK-5-CHANGED: Interface FastEthernet1/0, changed state to administratively down
+*Dec  3 02:26:43.339: %LINK-5-CHANGED: Interface FastEthernet1/1, changed state to administratively down
+*Dec  3 02:26:43.347: %LINK-5-CHANGED: Interface FastEthernet2/0, changed state to administratively down
+*Dec  3 02:26:43.359: %LINK-5-CHANGED: Interface FastEthernet2/1, changed state to administratively down
+SEDE-A#
+SEDE-A#
+SEDE-A#enable
+SEDE-A#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-A(config)#hostname SEDE-A
+SEDE-A(config)#!
+SEDE-A(config)#banner motd #SEDE-A - Yuleidy Barrientos 2022-0949#
+SEDE-A(config)#!
+SEDE-A(config)#interface FastEthernet0/0
+SEDE-A(config-if)# no ip address
+SEDE-A(config-if)# no shutdown
+SEDE-A(config-if)#exit
+SEDE-A(config)#!
+SEDE-A(config)#interface FastEthernet0/0.10
+SEDE-A(config-subif)# encapsulation dot1Q 10
+SEDE-A(config-subif)# ip address 10.10.49.1 255.255.255.0
+SEDE-A(config-subif)#exit
+SEDE-A(config)#interface FastEthernet0/0.20
+SEDE-A(config-subif)# encapsulation dot1Q 20
+SEDE-A(config-subif)# ip address 10.20.49.1 255.255.255.0
+SEDE-A(config-subif)#exit
+SEDE-A(config)#!
+SEDE-A(config)#ip dhcp excluded-address 10.10.49.1 10.10.49.10
+SEDE-A(config)#ip dhcp excluded-address 10.20.49.1 10.20.49.10
+SEDE-A(config)#!
+SEDE-A(config)#ip dhcp pool VLAN10
+SEDE-A(dhcp-config)# network 10.10.49.0 255.255.255.0
+SEDE-A(dhcp-config)# default-router 10.10.49.1
+SEDE-A(dhcp-config)# dns-server 8.8.8.8
+SEDE-A(dhcp-config)#exit
+SEDE-A(config)#ip dhcp pool VLAN20
+SEDE-A(dhcp-config)# network 10.20.49.0 255.255.255.0
+SEDE-A(dhcp-config)# default-router 10.20.49.1
+SEDE-A(dhcp-config)# dns-server 8.8.8.8
+SEDE-A(dhcp-config)#exit
+SEDE-A(config)#end
+*Dec  3 02:30:19.771: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+*Dec  3 02:30:20.771: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+SEDE-A(config)#end
+SEDE-A#
+*Dec  3 02:30:38.571: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-A#WR
+Warning: Attempting to overwrite an NVRAM configuration previously written
+by a different version of the system image.
+Overwrite the previous NVRAM configuration?[confirm]
+Building configuration...
+[OK]
+SEDE-A#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-A(config)#interface FastEthernet1/0
+SEDE-A(config-if)# ip address 200.1.49.1 255.255.255.252
+SEDE-A(config-if)# no shutdown
+SEDE-A(config-if)#exit
+SEDE-A(config)#ip route 0.0.0.0 0.0.0.0 200.1.49.2
+SEDE-A(config)#!
+SEDE-A(config)#interface FastEthernet0/0.10
+SEDE-A(config-subif)# ip nat inside
+SEDE-A(config-subif)#exit
+SEDE-A(config)#interface FastEthernet0/0.20
+SEDE-A(config-subif)# ip nat inside
+SEDE-A(config-subif)#exit
+SEDE-A(config)#interface FastEthernet1/0
+SEDE-A(config-if)# ip nat outside
+SEDE-A(config-if)#exit
+SEDE-A(config)#ip access-list extended NAT-SEDEA
+SEDE-A(config-ext-nacl)# deny ip 10.10.49.0 0.0.0.255 10.30.49.0 0.0.0.255
+SEDE-A(config-ext-nacl)# deny ip 10.20.49.0 0.0.0.255 10.30.49.0 0.0.0.255
+SEDE-A(config-ext-nacl)# permit ip 10.10.49.0 0.0.0.255 any
+SEDE-A(config-ext-nacl)# permit ip 10.20.49.0 0.0.0.255 any
+SEDE-A(config-ext-nacl)#exit
+SEDE-A(config)#$de source list NAT-SEDEA interface FastEthernet1/0 overload
+SEDE-A(config)#end
+SEDE-A#
+*Dec  3 02:35:11.475: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-A#
+*Dec  3 02:35:12.055: %LINK-3-UPDOWN: Interface FastEthernet1/0, changed state to up
+*Dec  3 02:35:13.055: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to up
+SEDE-A#wr
+Building configuration...
+[OK]
+SEDE-A#ping 200.2.49.2
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 200.2.49.2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 104/122/136 ms
+SEDE-A#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-A(config)#interface Tunnel0
+SEDE-A(config-if)# ip address 172.16.49.1 255.255.255.252
+SEDE-A(config-if)# tunnel source FastEthernet1/0
+SEDE-A(config-if)# tunnel destination 200.2.49.2
+SEDE-A(config-if)# tunnel mode gre ip
+SEDE-A(config-if)# ip mtu 1400
+SEDE-A(config-if)# ip tcp adjust-mss 1360
+SEDE-A(config-if)#exit
+SEDE-A(config)#ip route 10.30.49.0 255.255.255.0 172.16.49.2
+SEDE-A(config)#end
+SEDE-A#
+*Dec  3 02:42:51.903: %LINEPROTO-5-UPDOWN: Line protocol on Interface Tunnel0, changed state to up
+*Dec  3 02:42:52.047: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-A#WR
+Building configuration...
+[OK]
+SEDE-A#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        unassigned      YES unset  up                    up
+FastEthernet0/0.10     10.10.49.1      YES manual up                    up
+FastEthernet0/0.20     10.20.49.1      YES manual up                    up
+FastEthernet1/0        200.1.49.1      YES manual up                    up
+FastEthernet1/1        unassigned      YES unset  administratively down down
+FastEthernet2/0        unassigned      YES unset  administratively down down
+FastEthernet2/1        unassigned      YES unset  administratively down down
+Tunnel0                172.16.49.1     YES manual up                    up
+SEDE-A#ping 172.16.49.2
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.16.49.2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 56/66/84 ms
+SEDE-A#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-A(config)#crypto isakmp policy 10
+SEDE-A(config-isakmp)# encryption aes 256
+SEDE-A(config-isakmp)# hash sha
+SEDE-A(config-isakmp)# authentication pre-share
+SEDE-A(config-isakmp)# group 5
+SEDE-A(config-isakmp)# lifetime 86400
+SEDE-A(config-isakmp)#exit
+SEDE-A(config)#crypto isakmp key VPN-Yuleidy2022 address 200.2.49.2
+SEDE-A(config)#!
+SEDE-A(config)#crypto ipsec transform-set TS esp-aes 256 esp-sha-hmac
+SEDE-A(cfg-crypto-trans)# mode transport
+SEDE-A(cfg-crypto-trans)#exit
+SEDE-A(config)#crypto ipsec profile IPSEC-PROFILE
+SEDE-A(ipsec-profile)# set transform-set TS
+SEDE-A(ipsec-profile)#exit
+SEDE-A(config)#!
+SEDE-A(config)#interface Tunnel0
+SEDE-A(config-if)# tunnel protection ipsec profile IPSEC-PROFILE
+SEDE-A(config-if)#exit
+SEDE-A(config)#end
+SEDE-A#
+*Dec  3 02:48:04.515: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is ON
+SEDE-A#WR
+*Dec  3 02:48:05.319: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-A#WR
+Building configuration...
+[OK]
+SEDE-A#show crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+200.2.49.2      200.1.49.1      QM_IDLE           1002 ACTIVE
+200.1.49.1      200.2.49.2      QM_IDLE           1001 ACTIVE
+
+IPv6 Crypto ISAKMP SA
+
+SEDE-A#show crypto ipsec sa
+
+interface: Tunnel0
+    Crypto map tag: Tunnel0-head-0, local addr 200.1.49.1
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (200.1.49.1/255.255.255.255/47/0)
+   remote ident (addr/mask/prot/port): (200.2.49.2/255.255.255.255/47/0)
+   current_peer 200.2.49.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 5, #pkts encrypt: 5, #pkts digest: 5
+    #pkts decaps: 5, #pkts decrypt: 5, #pkts verify: 5
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 200.1.49.1, remote crypto endpt.: 200.2.49.2
+     path mtu 1500, ip mtu 1500, ip mtu idb FastEthernet1/0
+     current outbound spi: 0xBAB9DC7B(3132742779)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+      spi: 0xAFD219CE(2949781966)
+
+SEDE-A#how crypto sessionshow crypto isakmp sa
+        ^
+% Invalid input detected at '^' marker.
+
+SEDE-A#show crypto ipsec sa
+
+interface: Tunnel0
+    Crypto map tag: Tunnel0-head-0, local addr 200.1.49.1
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (200.1.49.1/255.255.255.255/47/0)
+   remote ident (addr/mask/prot/port): (200.2.49.2/255.255.255.255/47/0)
+   current_peer 200.2.49.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 5, #pkts encrypt: 5, #pkts digest: 5
+    #pkts decaps: 5, #pkts decrypt: 5, #pkts verify: 5
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 200.1.49.1, remote crypto endpt.: 200.2.49.2
+     path mtu 1500, ip mtu 1500, ip mtu idb FastEthernet1/0
+     current outbound spi: 0xBAB9DC7B(3132742779)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+      spi: 0xAFD219CE(2949781966)
+
+SEDE-A#how crypto session
+        ^
+% Invalid input detected at '^' marker.
+
+SEDE-A#show crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+200.2.49.2      200.1.49.1      QM_IDLE           1002 ACTIVE
+200.1.49.1      200.2.49.2      QM_IDLE           1001 ACTIVE
+
+IPv6 Crypto ISAKMP SA
+
+SEDE-A#show crypto ipsec sa
+
+interface: Tunnel0
+    Crypto map tag: Tunnel0-head-0, local addr 200.1.49.1
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (200.1.49.1/255.255.255.255/47/0)
+   remote ident (addr/mask/prot/port): (200.2.49.2/255.255.255.255/47/0)
+   current_peer 200.2.49.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 5, #pkts encrypt: 5, #pkts digest: 5
+    #pkts decaps: 5, #pkts decrypt: 5, #pkts verify: 5
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 200.1.49.1, remote crypto endpt.: 200.2.49.2
+     path mtu 1500, ip mtu 1500, ip mtu idb FastEthernet1/0
+     current outbound spi: 0xBAB9DC7B(3132742779)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+      spi: 0xAFD219CE(2949781966)
+
+SEDE-A#show crypto session
+Crypto session current status
+
+Interface: Tunnel0
+Session status: UP-ACTIVE
+Peer: 200.2.49.2 port 500
+  IKEv1 SA: local 200.1.49.1/500 remote 200.2.49.2/500 Active
+  IKEv1 SA: local 200.1.49.1/500 remote 200.2.49.2/500 Active
+  IPSEC FLOW: permit 47 host 200.1.49.1 host 200.2.49.2
+        Active SAs: 4, origin: crypto map
+
+SEDE-A#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-A(config)#router ospf 1
+SEDE-A(config-router)# router-id 1.1.1.1
+SEDE-A(config-router)# passive-interface default
+SEDE-A(config-router)# no passive-interface Tunnel0
+SEDE-A(config-router)# network 172.16.49.0 0.0.0.3 area 0
+SEDE-A(config-router)# network 10.10.49.0 0.0.0.255 area 0
+SEDE-A(config-router)# network 10.20.49.0 0.0.0.255 area 0
+SEDE-A(config-router)#exit
+SEDE-A(config)#interface Tunnel0
+SEDE-A(config-if)# ip ospf authentication message-digest
+SEDE-A(config-if)# ip ospf message-digest-key 1 md5 OspfKey2022
+SEDE-A(config-if)#exit
+SEDE-A(config)#no ip route 10.30.49.0 255.255.255.0 172.16.49.2
+SEDE-A(config)#end
+SEDE-A#
+*Dec  3 02:51:58.039: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-A#wr
+Building configuration...
+[OK]
+SEDE-A#
+*Dec  3 02:52:16.807: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Tunnel0 from LOADING to FULL, Loading Done
+SEDE-A#
+*Dec  3 02:52:24.663: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Tunnel0 from LOADING to FULL, Loading Done
+SEDE-A#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:33    172.16.49.2     Tunnel0
+SEDE-A#/  -        00:00:33    172.16.49.2     Tunnel0
+       ^
+% Invalid input detected at '^' marker.
+
+SEDE-A#SEDE-A#
+         ^
+% Invalid input detected at '^' marker.
+
+SEDE-A#show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 200.1.49.2 to network 0.0.0.0
+
+      10.0.0.0/8 is variably subnetted, 5 subnets, 2 masks
+O        10.30.49.0/24 [110/1001] via 172.16.49.2, 00:01:02, Tunnel0
+SEDE-A#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-A(config)#interface Tunnel0
+SEDE-A(config-if)# shutdown
+SEDE-A(config-if)#exit
+SEDE-A(config)#end
+SEDE-A#configure terminal vacC-o (el vecino desaparece)
+                          ^
+% Invalid input detected at '^' marker.
+
+SEDE-A#$erminal vacC-o (el vecino desaparece) ya no estC! la ruta 10.30.49.0
+*Dec  3 02:55:00.819: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Tunnel0 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Dec  3 02:55:00.831: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+SEDE-A#$erminal vacC-o (el vecino desaparece) ya no estC! la ruta 10.30.49.0
+*Dec  3 02:55:00.871: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-A#$erminal vacC-o (el vecino desaparece) ya no estC! la ruta 10.30.49.0
+configure terminal vacC-o (el vecino desaparece) ya no estC! la ruta 10.30.49.0
+                   ^
+% Invalid input detected at '^' marker.
+
+SEDE-A#
+*Dec  3 02:55:02.791: %LINEPROTO-5-UPDOWN: Line protocol on Interface Tunnel0, changed state to down
+*Dec  3 02:55:02.795: %LINK-5-CHANGED: Interface Tunnel0, changed state to administratively down
+SEDE-A#$erminal vacC-o (el vecino desaparece) ya no estC! la ruta 10.30.49.0
+configure terminal vacC-o (el vecino desaparece) ya no estC! la ruta 10.30.49.0
+                   ^
+% Invalid input detected at '^' marker.
+
+SEDE-A#show ip ospf neighbor
+SEDE-A#show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 200.1.49.2 to network 0.0.0.0
+
+SEDE-A#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SEDE-A(config)#interface Tunnel0
+SEDE-A(config-if)# no shutdown
+SEDE-A(config-if)#end
+SEDE-A#
+*Dec  3 02:55:34.163: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is ON
+SEDE-A#
+*Dec  3 02:55:34.691: %SYS-5-CONFIG_I: Configured from console by console
+SEDE-A#
+*Dec  3 02:55:36.123: %LINEPROTO-5-UPDOWN: Line protocol on Interface Tunnel0, changed state to up
+*Dec  3 02:55:36.155: %LINK-3-UPDOWN: Interface Tunnel0, changed state to up
+SEDE-A#
+*Dec  3 02:55:36.495: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on Tunnel0 from LOADING to FULL, Loading Done
+SEDE-A#
+SEDE-A#enable
+SEDE-A#terminal length 0
+SEDE-A#show running-config
+Building configuration...
+
+Current configuration : 2759 bytes
+!
+! Last configuration change at 02:55:34 UTC Thu Dec 3 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname SEDE-A
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+no ip icmp rate-limit unreachable
+!
+!
+!
+ip dhcp excluded-address 10.10.49.1 10.10.49.10
+ip dhcp excluded-address 10.20.49.1 10.20.49.10
+!
+ip dhcp pool VLAN10
+ network 10.10.49.0 255.255.255.0
+ default-router 10.10.49.1
+ dns-server 8.8.8.8
+!
+ip dhcp pool VLAN20
+ network 10.20.49.0 255.255.255.0
+ default-router 10.20.49.1
+ dns-server 8.8.8.8
+!
+!
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+crypto isakmp policy 10
+ encr aes 256
+ authentication pre-share
+ group 5
+crypto isakmp key VPN-Yuleidy2022 address 200.2.49.2
+!
+!
+crypto ipsec transform-set TS esp-aes 256 esp-sha-hmac
+ mode transport
+!
+crypto ipsec profile IPSEC-PROFILE
+ set transform-set TS
+!
+!
+!
+!
+!
+!
+!
+interface Tunnel0
+ ip address 172.16.49.1 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey2022
+ tunnel source FastEthernet1/0
+ tunnel destination 200.2.49.2
+ tunnel protection ipsec profile IPSEC-PROFILE
+!
+interface FastEthernet0/0
+ no ip address
+ duplex full
+!
+interface FastEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.10.49.1 255.255.255.0
+ ip nat inside
+!
+interface FastEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.20.49.1 255.255.255.0
+ ip nat inside
+!
+interface FastEthernet1/0
+ ip address 200.1.49.1 255.255.255.252
+ ip nat outside
+ speed auto
+ duplex auto
+!
+interface FastEthernet1/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+!
+interface FastEthernet2/0
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+!
+interface FastEthernet2/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+!
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface default
+ no passive-interface Tunnel0
+ network 10.10.49.0 0.0.0.255 area 0
+ network 10.20.49.0 0.0.0.255 area 0
+ network 172.16.49.0 0.0.0.3 area 0
+!
+ip nat inside source list NAT-SEDEA interface FastEthernet1/0 overload
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 0.0.0.0 0.0.0.0 200.1.49.2
+!
+ip access-list extended NAT-SEDEA
+ deny   ip 10.10.49.0 0.0.0.255 10.30.49.0 0.0.0.255
+ deny   ip 10.20.49.0 0.0.0.255 10.30.49.0 0.0.0.255
+ permit ip 10.10.49.0 0.0.0.255 any
+ permit ip 10.20.49.0 0.0.0.255 any
+!
+!
+!
+!
+control-plane
+!
+banner motd ^CSEDE-A - Yuleidy Barrientos 2022-0949^C
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+end
+
+SEDE-A#
+SEDE-A#
